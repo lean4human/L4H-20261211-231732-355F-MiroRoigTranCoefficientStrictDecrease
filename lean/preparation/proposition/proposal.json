@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n \\ge 2$, define",
+      "id": "index-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$c_n = \\sum_{k=0}^{n} (-1)^k \\binom{2n+2}{k} \\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.$$",
+      "id": "coefficient-definition",
+      "lean_fragment": "  let coefficient : ℕ → ℤ := fun n =>\n    (Finset.range (n + 1)).sum fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sums and comparisons are in $\\mathbb{Z}$. The initial term is $c_2=-26$.",
+      "id": "integer-values-and-initial-term",
+      "lean_fragment": "  let coefficient : ℕ → ℤ := fun n =>\n    (Finset.range (n + 1)).sum fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is this sequence strictly decreasing? That is, does $c_{n+1}<c_n$ hold for every integer $n \\ge 2$?",
+      "id": "strict-decrease",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → coefficient (n + 1) < coefficient n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cbfa758f45c886eec4481443fc2dc4d65e6a979d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the authors’ alternating binomial sum and the comparison of successive terms for every index from two onward.",
+      "credit": "Rosa M. Miró-Roig and Quang Hoa Tran defined the integer sequence and suggested strict decrease on the basis of computations in the paragraph following the proof of Proposition Three dot Twelve.",
+      "motivation": "Strict decrease from the negative first term would establish the authors’ separate strict negativity conjecture, which they connected to weak Lefschetz behavior.",
+      "statement": "For each integer $n \\ge 2$, define\n\n$$c_n = \\sum_{k=0}^{n} (-1)^k \\binom{2n+2}{k} \\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.$$\n\nIs this sequence strictly decreasing? That is, does $c_{n+1}<c_n$ hold for every integer $n \\ge 2$?",
+      "title": "Strict decrease of the Miró-Roig–Tran coefficient sequence"
+    },
+    "zh": {
+      "contribution": "本命题形式化作者定义的交错二项式和，并从下标二开始对每一对相邻项作严格比较。",
+      "credit": "Rosa M. Miró-Roig 与 Quang Hoa Tran 定义了这条整数数列，并在命题三点一二的证明之后根据计算提出严格递减。",
+      "motivation": "若数列从负的首项开始严格递减，就可推出作者另行提出的逐项严格负性猜想。作者还将该符号条件与弱 Lefschetz 性质联系起来。",
+      "statement": "对每个整数 $n \\ge 2$，定义\n\n$$c_n = \\sum_{k=0}^{n} (-1)^k \\binom{2n+2}{k} \\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.$$\n\n这个数列是否严格递减？也就是说，对每个整数 $n \\ge 2$，是否都有 $c_{n+1}<c_n$？",
+      "title": "Miró-Roig 与 Tran 的系数数列严格递减问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-231732-355F-MiroRoigTranCoefficientStrictDecrease",
+  "review_scope": {
+    "boundary_cases": "Both summation endpoints contribute. The first comparison uses indices two and three. The three signed summands at index two total negative twenty-six.",
+    "correspondence": {
+      "conclusion": "Each successor term is strictly less than the term at the current index.",
+      "correspondence": "The frozen text and Lean definition both use the literal integer sum from the paragraph and compare its adjacent values in the published direction.",
+      "definitions": "The finite integer sum has the published bounds, alternating sign, binomial coefficient, integer affine base and outer exponent.",
+      "hypotheses": "An integer index at least two is represented in Lean by a natural index with the same inclusive lower bound.",
+      "reviewer": "site-review-Jbthq6E453IO_x6QSBTITpGsow3M9IuVXEXcGPp-cKg",
+      "scope": "The target covers the authors’ unnumbered strict decrease question on page twelve, a separate strengthening of the strict negativity conjecture.",
+      "source_statement": "The paragraph after Proposition Three dot Twelve defines the alternating binomial sum and suggests strict decrease for the entire sequence starting at index two."
+    },
+    "dependencies": "Mathlib supplies finite sums, binomial coefficients, integer arithmetic and order. The statement uses only the literal sum and the index lower bound.",
+    "domains": "The indices and powers use natural numbers. The binomial coefficient is computed on naturals and cast to integers. The affine base, products, sum and order are integral.",
+    "nonvacuity": "Index two satisfies the guard, and every greater natural index gives another required comparison of two concrete integer sums.",
+    "preparer": "site-publication-cbfa758f45c886eec4481443fc2dc4d65e6a979d",
+    "reviewer": "site-review-Jbthq6E453IO_x6QSBTITpGsow3M9IuVXEXcGPp-cKg",
+    "source_sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3",
+    "target_digest": "b887fe9ed1334805f307b2df194f5ec20c11263c8b1aba81489ba25570bc0562"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rosa M. Miró-Roig",
+      "Quang Hoa Tran"
+    ],
+    "locator": "Section Three, page twelve of the arXiv preprint, the sentence on strict decrease in the paragraph immediately after the proof of Proposition Three dot Twelve.",
+    "path": "README.md",
+    "prior_credit": "Rosa M. Miró-Roig and Quang Hoa Tran suggested strict decrease on the basis of their computations.",
+    "revision": "cbfa758f45c886eec4481443fc2dc4d65e6a979d",
+    "sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3"
+  },
+  "source_digest": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3",
+  "sources": {
+    "README.md": {
+      "sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let coefficient : ℕ → ℤ := fun n =>\n    (Finset.range (n + 1)).sum fun k =>\n      (-1 : ℤ) ^ k * (Nat.choose (2 * n + 2) k : ℤ) *\n        (2 * (n : ℤ) ^ 2 - 1 - (2 * (n : ℤ) - 1) * (k : ℤ)) ^ (2 * n - 1)\n  ∀ n : ℕ, 2 ≤ n → coefficient (n + 1) < coefficient n\n",
+    "state": "preparing",
+    "target_digest": "b887fe9ed1334805f307b2df194f5ec20c11263c8b1aba81489ba25570bc0562"
+  },
+  "target_id": "proposition"
+}
