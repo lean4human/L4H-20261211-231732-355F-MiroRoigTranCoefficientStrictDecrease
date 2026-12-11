@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-231732-355F-MiroRoigTranCoefficientStrictDecrease",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n \\ge 2$, define\n\n$$c_n = \\sum_{k=0}^{n} (-1)^k \\binom{2n+2}{k} \\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.$$\n\nIs this sequence strictly decreasing? That is, does $c_{n+1}<c_n$ hold for every integer $n \\ge 2$?",
+          "title": "Strict decrease of the Miró-Roig–Tran coefficient sequence",
+          "value": "The question compares successive alternating binomial sums as the dimension parameter increases. Strict decrease from the negative initial term would imply the authors’ conjecture that every term is strictly negative."
+        },
+        "zh": {
+          "statement": "对每个整数 $n \\ge 2$，定义\n\n$$c_n = \\sum_{k=0}^{n} (-1)^k \\binom{2n+2}{k} \\bigl(2n^2-1-(2n-1)k\\bigr)^{2n-1}.$$\n\n这个数列是否严格递减？也就是说，对每个整数 $n \\ge 2$，是否都有 $c_{n+1}<c_n$？",
+          "title": "Miró-Roig 与 Tran 的系数数列严格递减问题",
+          "value": "本题比较维数参数逐次增加时得到的相邻交错二项式和。若数列从负的首项开始严格递减，就可推出作者关于每一项都严格为负的猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rosa M. Miró-Roig",
+          "Quang Hoa Tran"
+        ],
+        "locator": "Section Three, page twelve of the arXiv preprint, the sentence on strict decrease in the paragraph immediately after the proof of Proposition Three dot Twelve.",
+        "path": "README.md",
+        "prior_credit": "Rosa M. Miró-Roig and Quang Hoa Tran suggested strict decrease on the basis of their computations.",
+        "revision": "cbfa758f45c886eec4481443fc2dc4d65e6a979d",
+        "sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3"
+      },
+      "state": "preparing",
+      "target_digest": "b887fe9ed1334805f307b2df194f5ec20c11263c8b1aba81489ba25570bc0562"
+    }
+  }
 }
