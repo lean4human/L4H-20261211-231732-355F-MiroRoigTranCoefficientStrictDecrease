@@ -24,6 +24,30 @@
           "value": "本题比较维数参数逐次增加时得到的相邻交错二项式和。若数列从负的首项开始严格递减，就可推出作者关于每一项都严格为负的猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Both summation endpoints contribute. The first comparison uses indices two and three. The three signed summands at index two total negative twenty-six.",
+        "correspondence": {
+          "conclusion": "Each successor term is strictly less than the term at the current index.",
+          "correspondence": "The frozen text and Lean definition both use the literal integer sum from the paragraph and compare its adjacent values in the published direction.",
+          "definitions": "The finite integer sum has the published bounds, alternating sign, binomial coefficient, integer affine base and outer exponent.",
+          "hypotheses": "An integer index at least two is represented in Lean by a natural index with the same inclusive lower bound.",
+          "reviewer": "site-review-Jbthq6E453IO_x6QSBTITpGsow3M9IuVXEXcGPp-cKg",
+          "scope": "The target covers the authors’ unnumbered strict decrease question on page twelve, a separate strengthening of the strict negativity conjecture.",
+          "source_statement": "The paragraph after Proposition Three dot Twelve defines the alternating binomial sum and suggests strict decrease for the entire sequence starting at index two."
+        },
+        "dependencies": "Mathlib supplies finite sums, binomial coefficients, integer arithmetic and order. The statement uses only the literal sum and the index lower bound.",
+        "domains": "The indices and powers use natural numbers. The binomial coefficient is computed on naturals and cast to integers. The affine base, products, sum and order are integral.",
+        "evidence": {
+          "audit_sha256": "37256e3e27861dcd529ee9cb9055698540bed00910b680d5b878af17ce5d7070",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e353d224890c5085e78b3d9c774f6783845dee10ecf002ba753ff9201336b81a"
+        },
+        "nonvacuity": "Index two satisfies the guard, and every greater natural index gives another required comparison of two concrete integer sums.",
+        "preparer": "site-publication-cbfa758f45c886eec4481443fc2dc4d65e6a979d",
+        "reviewer": "site-review-Jbthq6E453IO_x6QSBTITpGsow3M9IuVXEXcGPp-cKg",
+        "source_sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3",
+        "target_digest": "b887fe9ed1334805f307b2df194f5ec20c11263c8b1aba81489ba25570bc0562"
+      },
       "source": {
         "authors": [
           "Rosa M. Miró-Roig",
@@ -35,7 +59,7 @@
         "revision": "cbfa758f45c886eec4481443fc2dc4d65e6a979d",
         "sha256": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b887fe9ed1334805f307b2df194f5ec20c11263c8b1aba81489ba25570bc0562"
     }
   }

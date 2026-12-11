@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The comparison between the terms at indices two and three is included.",
+      "clause": "index-domain",
+      "conclusion": "Each admitted index is subject to the strict comparison with its successor.",
+      "definitions": "The index is the argument of the locally defined coefficient function and also determines the summation limit.",
+      "dependencies": "The guard uses the standard natural number order and the successor uses natural addition.",
+      "hypotheses": "The inclusive lower bound is the sole hypothesis on the universally quantified index.",
+      "nonvacuity": "The natural number two satisfies the guard, as does every greater natural number.",
+      "quantifiers": "Natural indices with the inclusive lower bound two correspond exactly to the integer indices in the paper.",
+      "scope_and_credit": "Miró-Roig and Tran begin the sequence at index two in the paragraph after Proposition Three dot Twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite range ends just before the successor of the outer index and includes both endpoints.",
+      "clause": "coefficient-definition",
+      "conclusion": "The locally defined function returns the integer specified by the displayed sum in the paper.",
+      "definitions": "The summand is the product of an alternating integer sign, the integer cast of the natural binomial coefficient and the power of the integer affine base.",
+      "dependencies": "The definition uses finite natural ranges, natural binomial coefficients, integer casts and powers with natural exponents.",
+      "hypotheses": "The lower bound on the outer index makes the natural exponent equal to twice the index minus one with no truncation.",
+      "nonvacuity": "Every admitted index has a finite nonempty sum of defined integer summands.",
+      "quantifiers": "At each outer index the sum takes every summation index from zero through that outer index inclusive.",
+      "scope_and_credit": "The sum is the literal integer quantity displayed by the authors in the page twelve paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index two the three signed terms are 343, negative 384 and 15, and they sum to negative twenty-six.",
+      "clause": "integer-values-and-initial-term",
+      "conclusion": "The integer codomain fixes the comparison order. Evaluating the definition at index two gives negative twenty-six.",
+      "definitions": "The alternating sign, affine expression, products and sum use the integer arithmetic specified in the manuscript.",
+      "dependencies": "The initial calculation uses ordinary binomial coefficients with upper argument six and the integer cubes from the definition.",
+      "hypotheses": "The formula determines the initial value. The frozen comparison has the index guard as its sole premise.",
+      "nonvacuity": "The first term is a specific integer obtained by direct evaluation within the admitted range.",
+      "quantifiers": "The codomain is integral at all indices and the initial value is evaluated at the first admitted index, two.",
+      "scope_and_credit": "The original authors give this initial value in the sentence suggesting strict decrease.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison starts at index two and extends without a finite upper cutoff.",
+      "clause": "strict-decrease",
+      "conclusion": "The successor is strictly smaller than the current term in the integer order.",
+      "definitions": "The same integer sum defines both terms, evaluated at the successor index on the left and at the current index on the right.",
+      "dependencies": "The comparison depends on the integer order and the literal definitions of the adjacent terms.",
+      "hypotheses": "The comparison assumes only the inclusive lower bound, which the successor also satisfies.",
+      "nonvacuity": "The first required comparison already relates the distinct indices two and three.",
+      "quantifiers": "Every natural index at least two is compared with its successor, matching the universal assertion about the integer sequence.",
+      "scope_and_credit": "Miró-Roig and Tran suggest global strict decrease. Their bounded Macaulay2 verification concerns strict negativity of individual terms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e353d224890c5085e78b3d9c774f6783845dee10ecf002ba753ff9201336b81a",
+  "repository": "lean4human/L4H-20261211-231732-355F-MiroRoigTranCoefficientStrictDecrease",
+  "reviewer_operation": "site-review-Jbthq6E453IO_x6QSBTITpGsow3M9IuVXEXcGPp-cKg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The displayed sum on page twelve and the following strict decrease sentence give the full term definition, the inclusive index lower bound, the integer codomain and the direction of every adjacent comparison. These all agree with the frozen manuscript and Lean. The initial value follows by evaluating the formula. The bounded Macaulay2 check in the next sentence applies to individual strict negativity, a separate claim.",
+  "source_digest": "4cae4311f5b0c77d7aca9f0403c7210f0a8c527c123419d1deb304f56a31ecc3",
+  "target_id": "proposition"
+}
